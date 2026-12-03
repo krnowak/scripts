@@ -9,7 +9,6 @@ jobs:
       - name: Check out scripts
         uses: actions/checkout@v7
         with:
-          token: ${{ secrets.BOT_PR_TOKEN }}
           ref: ${{ github.event.repository.default_branch }}
           path: scripts
       - name: Update Gentoo submodule
@@ -60,7 +59,6 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         if: steps.update-gentoo.outputs.UPDATE_NEEDED == 1
         with:
-          token: ${{ secrets.BOT_PR_TOKEN }}
           path: scripts
           branch: buildbot/update-gentoo-submodule
           delete-branch: true
