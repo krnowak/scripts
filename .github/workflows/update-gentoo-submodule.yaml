@@ -16,7 +16,7 @@ jobs:
         working-directory: scripts
         env:
           WORK_SCRIPTS_DIR: "${{ github.workspace }}/scripts"
-          LATEST_COMMIT: "84c2f66f8b7b841a6b75294c73f81a828679f9cf"
+          LATEST_COMMIT: "6f2af89b57ec599942ff5a98eed2e332d31e1430"
         run: |
           set -euo pipefail
           source .github/workflows/common.sh
@@ -46,7 +46,7 @@ jobs:
           OLD_BASE: "${{ steps.update-gentoo.outputs.OLD_BASE }}"
           NEW_BASE: "${{ steps.update-gentoo.outputs.NEW_BASE }}"
           REPO: "gentoo/gentoo"
-          COMMIT: "84c2f66f8b7b841a6b75294c73f81a828679f9cf"
+          COMMIT: "6f2af89b57ec599942ff5a98eed2e332d31e1430"
         run : bash scripts/.github/workflows/generate-reports.sh
       - name: Upload reports
         if: steps.update-gentoo.outputs.UPDATE_NEEDED == 1
@@ -62,6 +62,6 @@ jobs:
           path: scripts
           branch: buildbot/update-gentoo-submodule
           delete-branch: true
-          title: Update gentoo submodule to 84c2f66f8b7b
+          title: Update gentoo submodule to 6f2af89b57ec
           body-path: ${{ steps.generate-reports.outputs.PR_BODY_FILE }}
           labels: auto-ci,jenkins-ci,main
